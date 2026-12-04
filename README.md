@@ -10,7 +10,10 @@ speedrun.com API を使って、ゲームごとの投稿記録数と読み込み
 
 ## セットアップ
 
+mise を使う場合は、先に `mise install` で `mise.toml` に指定した Node.js と pnpm をインストールします。
+
 ```bash
+mise install
 pnpm install
 pnpm dev
 ```
@@ -23,6 +26,10 @@ pnpm dev
 - `pnpm build`: 本番ビルド
 - `pnpm preview`: ビルド成果物のローカル確認
 - `pnpm test`: API 取得・集計のテスト
+
+## Netlify へのデプロイ
+
+`netlify.toml` でビルドコマンドを `pnpm build`、公開ディレクトリを `dist` に設定しています。Netlify は `pnpm-lock.yaml` を検出して pnpm で依存関係をインストールし、`package.json` の `packageManager` で pnpm のバージョンを選びます。
 
 ## 主な構成
 
