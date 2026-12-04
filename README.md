@@ -5,7 +5,7 @@ speedrun.com API を使って、ゲームごとの投稿記録数と読み込み
 
 ## 開発環境
 
-- Node.js 20.19 以上、または 22.12 以上
+- Node.js 24 系（mise と Netlify で同じバージョンを使用）
 - pnpm 8 系
 
 ## セットアップ
@@ -29,7 +29,7 @@ pnpm dev
 
 ## Netlify へのデプロイ
 
-`netlify.toml` でビルドコマンドを `pnpm build`、公開ディレクトリを `dist` に設定しています。Netlify は `pnpm-lock.yaml` を検出して pnpm で依存関係をインストールし、`package.json` の `packageManager` で pnpm のバージョンを選びます。
+`netlify.toml` でビルドコマンドを `pnpm build`、公開ディレクトリを `dist` に設定しています。Netlify は `.node-version` を使って Node.js 24 系を選び、`pnpm-lock.yaml` を検出して pnpm で依存関係をインストールします。pnpm のバージョンは `package.json` の `packageManager` で指定しています。
 
 ## 主な構成
 
